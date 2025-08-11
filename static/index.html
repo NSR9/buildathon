@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buildathon Team Manager</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+</head>
+<body class="bg-gray-100">
+    <div id="app" class="min-h-screen">
+        <!-- Navigation -->
+        <nav class="bg-white shadow-lg">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="flex justify-between h-16">
+                    <div class="flex items-center">
+                        <h1 class="text-xl font-bold">Buildathon Team Manager</h1>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <div id="auth-section"></div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="max-w-7xl mx-auto px-4 py-8">
+            <!-- Stats Section -->
+            <div id="stats-section" class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8"></div>
+
+            <!-- Teams Section -->
+            <div class="bg-white rounded-lg shadow p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold">Available Teams</h2>
+                    <button onclick="showCreateTeamModal()" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600">
+                        Create Team
+                    </button>
+                </div>
+                <div id="teams-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </div>
+        </main>
+
+        <!-- Create Team Modal -->
+        <div id="create-team-modal" class="hidden fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full">
+            <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
+                <h3 class="text-lg font-bold mb-4">Create New Team</h3>
+                <form id="create-team-form">
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium mb-2">Team Name</label>
+                        <input type="text" name="name" required class="w-full px-3 py-2 border rounded">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium mb-2">Description</label>
+                        <textarea name="description" rows="3" class="w-full px-3 py-2 border rounded"></textarea>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium mb-2">Project Idea</label>
+                        <textarea name="project_idea" rows="3" class="w-full px-3 py-2 border rounded"></textarea>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium mb-2">Tech Stack (comma-separated)</label>
+                        <input type="text" name="tech_stack" class="w-full px-3 py-2 border rounded">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium mb-2">Max Members</label>
+                        <input type="number" name="max_members" value="5" min="2" max="10" class="w-full px-3 py-2 border rounded">
+                    </div>
+                    <div class="flex justify-end space-x-2">
+                        <button type="button" onclick="hideCreateTeamModal()" class="px-4 py-2 bg-gray-300 rounded">Cancel</button>
+                        <button type="submit" class="px-4 py-2 bg-blue-500 text-white rounded">Create</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Apply Modal -->
+        <div id="apply-modal" class="hidden fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full">
+            <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
+                <h3 class="text-lg font-bold mb-4">Apply to Team</h3>
+                <form id="apply-form">
+                    <input type="hidden" id="apply-team-id">
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium mb-2">Message (Optional)</label>
+                        <textarea name="message" rows="4" class="w-full px-3 py-2 border rounded" 
+                                  placeholder="Tell the team why you'd be a great fit..."></textarea>
+                    </div>
+                    <div class="flex justify-end space-x-2">
+                        <button type="button" onclick="hideApplyModal()" class="px-4 py-2 bg-gray-300 rounded">Cancel</button>
+                        <button type="submit" class="px-4 py-2 bg-green-500 text-white rounded">Apply</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
